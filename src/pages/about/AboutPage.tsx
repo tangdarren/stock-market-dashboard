@@ -2,18 +2,18 @@ import { usePageTitle } from '@/hooks/usePageTitle'
 import { FadeContent } from '@/features/ui/components/FadeContent'
 
 const stats = [
-  { label: 'Focus', value: 'Market Intelligence' },
+  { label: 'Focus', value: 'SPY Forecast Education' },
   { label: 'Founded', value: '2026' },
-  { label: 'Status', value: 'Active' },
+  { label: 'Status', value: 'Educational' },
 ]
 
 const capabilities = [
-  'Real-Time Data',
-  'Trend Analysis',
-  'Overnight Summaries',
-  'Gap Analysis',
-  'Risk Framing',
-  'Pre-Market Intel',
+  '1D & 5D Outlooks',
+  'Explainable Factors',
+  'Historical Analogues',
+  'Market Replay Lab',
+  'Model Monitor',
+  'Walk-Forward Evaluation',
 ]
 
 const timeline = [
@@ -47,7 +47,7 @@ const timeline = [
     title: 'Building Market Intelligence',
     subtitle: 'Tempest',
     description:
-      'Created a full-stack market intelligence platform that transforms live and historical SPY data into structured analysis, overnight context, historical analogues, and decision-support tools.',
+      'Created Tempest — an educational SPY dashboard with explainable directional forecasts, historical analogues, replay practice, and model monitoring built for study, not trade execution.',
   },
 ]
 
@@ -115,8 +115,8 @@ export function AboutPage() {
                 </div>
 
                 <p className="mt-6 text-sm leading-relaxed text-slate-400">
-                  22-year-old developer and active trader. Built Tempest to
-                  replace noise with signal.
+                  22-year-old developer and active trader. Built Tempest to make
+                  SPY forecasts clearer, explainable, and easier to study.
                 </p>
 
                 <div className="mt-8 space-y-4 border-t border-white/[0.04] pt-6">
@@ -134,7 +134,7 @@ export function AboutPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-600">Stack</span>
-                    <span className="text-sm text-white">React · TypeScript · Node</span>
+                    <span className="text-sm text-white">React · TypeScript · FastAPI</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-600">Philosophy</span>
@@ -145,8 +145,8 @@ export function AboutPage() {
                 <div className="mt-6 border-t border-white/[0.04] pt-6">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-600">Mission</p>
                   <p className="mt-2 text-sm italic leading-relaxed text-slate-400">
-                    "Give every trader the tools and context that used to be
-                    reserved for institutional desks."
+                    "Make SPY outlooks, factors, and historical context easy
+                    enough to study without institutional tooling."
                   </p>
                 </div>
 
@@ -184,7 +184,7 @@ export function AboutPage() {
                         TEMPEST
                       </h1>
                       <p className="mt-2 text-sm font-medium text-green-400/80">
-                        Market Intelligence Platform
+                        Educational SPY Forecast Lab
                       </p>
                     </div>
                     <img
@@ -208,36 +208,37 @@ export function AboutPage() {
                   </div>
 
                   <p className="mt-8 max-w-2xl text-sm leading-relaxed text-slate-400">
-                    Tempest is a market intelligence platform built for traders who
-                    believe preparation is the ultimate edge. We deliver real-time
-                    data, overnight analysis, trend signals, and structured
-                    pre-market context — so you walk into every session with
-                    clarity, not chaos.
+                    Tempest is an educational dashboard for studying SPY
+                    directional forecasts. It surfaces next-day and five-session
+                    outlooks with explainable factors, similar historical
+                    sessions, and model reliability context — so you can inspect
+                    methodology, not chase a tip.
                   </p>
 
                   <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400">
-                    Every feature is designed around one principle: the best trade
-                    starts before the market opens. Tempest gives you the
-                    structure to prepare, the data to confirm, and the speed to
-                    execute — without the noise.
+                    Every surface is built around one idea: forecasts are more
+                    useful when you can see the drivers, compare analogous setups,
+                    practice on past sessions, and check how the model behaves
+                    over time. Probabilistic and educational — not financial
+                    advice.
                   </p>
 
                   <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/[0.04] pt-8">
                     <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-                      <span className="text-2xl font-bold text-green-400">30s</span>
-                      <p className="mt-1 text-xs text-slate-500">Data refresh interval</p>
+                      <span className="text-2xl font-bold text-green-400">2</span>
+                      <p className="mt-1 text-xs text-slate-500">Forecast horizons (1D / 5D)</p>
                     </div>
                     <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-                      <span className="text-2xl font-bold text-green-400">24/7</span>
-                      <p className="mt-1 text-xs text-slate-500">Overnight monitoring</p>
+                      <span className="text-2xl font-bold text-green-400">1</span>
+                      <p className="mt-1 text-xs text-slate-500">Ticker focus — SPY only</p>
                     </div>
                     <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-                      <span className="text-2xl font-bold text-green-400">5+</span>
-                      <p className="mt-1 text-xs text-slate-500">Trading lessons</p>
+                      <span className="text-2xl font-bold text-green-400">3</span>
+                      <p className="mt-1 text-xs text-slate-500">Study tools beyond the outlook</p>
                     </div>
                     <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
                       <span className="text-2xl font-bold text-green-400">0</span>
-                      <p className="mt-1 text-xs text-slate-500">Ads or distractions</p>
+                      <p className="mt-1 text-xs text-slate-500">Trade execution or advice</p>
                     </div>
                   </div>
 
@@ -254,7 +255,7 @@ export function AboutPage() {
 
                   <div className="mt-auto flex items-center justify-between border-t border-white/[0.04] pt-6 text-[10px] font-medium uppercase tracking-[0.15em] text-slate-700">
                     <span>Built by Darren Tang</span>
-                    <span>2024 — Present</span>
+                    <span>2026 — Present</span>
                   </div>
                 </div>
               </div>
