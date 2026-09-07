@@ -6,38 +6,38 @@ import '@/styles/card-swap.css'
 const lessons = [
   {
     number: '01',
-    title: 'Candlestick Basics',
+    title: '1D & 5D Outlooks',
     description:
-      'Candlesticks encode four data points — open, high, low, close — into a single visual. Green means the close was above the open. Red means it closed below. Learn to read them and you can read the market.',
-    tip: 'A long wick means the price was rejected at that level.',
+      'Tempest estimates whether SPY’s next close finishes higher over one session and over five sessions. Each outlook is a probability, not a trade signal — low confidence often means “no strong edge.”',
+    tip: 'Read both horizons together. A strong 1-day lean with a flat 5-day outlook is still just a short-horizon study case.',
   },
   {
     number: '02',
-    title: 'Support & Resistance',
+    title: 'Explainable Factors',
     description:
-      'Support is a price floor where buyers step in. Resistance is a ceiling where sellers take control. These levels form because traders have memory — the market tends to react at the same prices repeatedly.',
-    tip: 'The more times a level is tested, the more significant it becomes.',
+      'Every forecast lists the technical drivers that pushed the model — returns, moving-average distance, RSI, volatility, volume, and more. Factors are correlational: they show what the model responded to, not why price moved.',
+    tip: 'If the top factors look noisy or conflicting, treat the probability as less trustworthy.',
   },
   {
     number: '03',
-    title: 'Risk Management',
+    title: 'Historical Analogues',
     description:
-      'Never risk more than 1–2% of your account on a single trade. Use stop losses. Size your positions based on the distance to your stop, not on how confident you feel. Survival is the first edge.',
-    tip: 'A 50% loss requires a 100% gain to recover. Protect your capital.',
+      'Analogues find prior SPY sessions with similar momentum, volatility, and volume conditions, then show what happened next. They are descriptive neighbors — past resemblance does not imply the same future outcome.',
+    tip: 'Use analogues for context around the current setup, not as a second forecast.',
   },
   {
     number: '04',
-    title: 'Reading Trends',
+    title: 'Market Replay Lab',
     description:
-      'An uptrend makes higher highs and higher lows. A downtrend makes lower highs and lower lows. Trade in the direction of the trend until the structure breaks. Fighting the trend is how most accounts bleed out.',
-    tip: 'Use moving averages (20, 50, 200) to confirm the trend direction.',
+      'Replay reconstructs a completed historical session, lets you lock an educational prediction, then reveals the walk-forward model outlook and realized outcome. Practice reading setups without live-market pressure.',
+    tip: 'Lock your call before revealing — the point is to compare your reasoning with what the model and tape actually did.',
   },
   {
     number: '05',
-    title: 'Volume Analysis',
+    title: 'Model Monitor',
     description:
-      'Volume confirms price moves. A breakout on high volume is more likely to hold than one on low volume. When price rises but volume falls, the move is losing conviction. Volume is the fuel behind every move.',
-    tip: 'Watch for volume spikes at key levels — they signal institutional interest.',
+      'The monitor tracks how forecasts behave across horizons and rolling windows — accuracy, calibration, and drift cues. Reliability over time matters more than any single day’s probability.',
+    tip: 'A well-calibrated model can still be wrong often; look for consistent edges versus majority-class baselines.',
   },
 ]
 
@@ -50,14 +50,15 @@ export function LearnPage() {
         <FadeContent>
           <div className="lg:-translate-x-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00FFB2]/80">
-              Learn the Fundamentals
+              How Tempest Works
             </p>
             <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Trading Essentials
+              Study the Outlook
             </h1>
             <p className="mt-4 max-w-xl text-base text-slate-400">
-              Master the core concepts that every serious trader needs to
-              understand before risking real capital.
+              Short lessons for the surfaces you will use on the dashboard —
+              forecasts, factors, analogues, replay, and model reliability.
+              Educational only; not trading advice.
             </p>
           </div>
         </FadeContent>
@@ -121,7 +122,7 @@ export function LearnPage() {
                       </div>
                       <div className="mt-6 rounded-lg border border-green-500/10 bg-green-500/[0.04] px-4 py-3">
                         <p className="text-xs text-green-400/80">
-                          <span className="font-semibold">Pro tip:</span>{' '}
+                          <span className="font-semibold">Remember:</span>{' '}
                           {lesson.tip}
                         </p>
                       </div>
