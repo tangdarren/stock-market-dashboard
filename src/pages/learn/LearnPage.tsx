@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { FadeContent } from '@/features/ui/components/FadeContent'
 import CardSwap, { Card } from '@/features/ui/components/CardSwap'
+import { ROUTES } from '@/lib/constants/routes'
 import '@/styles/card-swap.css'
 
 const lessons = [
@@ -10,6 +12,8 @@ const lessons = [
     description:
       'Tempest estimates whether SPY’s next close finishes higher over one session and over five sessions. Each outlook is a probability, not a trade signal — low confidence often means “no strong edge.”',
     tip: 'Read both horizons together. A strong 1-day lean with a flat 5-day outlook is still just a short-horizon study case.',
+    href: ROUTES.DAILY,
+    cta: 'Open Market Outlook',
   },
   {
     number: '02',
@@ -17,6 +21,8 @@ const lessons = [
     description:
       'Every forecast lists the technical drivers that pushed the model — returns, moving-average distance, RSI, volatility, volume, and more. Factors are correlational: they show what the model responded to, not why price moved.',
     tip: 'If the top factors look noisy or conflicting, treat the probability as less trustworthy.',
+    href: ROUTES.DAILY,
+    cta: 'See forecast factors',
   },
   {
     number: '03',
@@ -24,6 +30,8 @@ const lessons = [
     description:
       'Analogues find prior SPY sessions with similar momentum, volatility, and volume conditions, then show what happened next. They are descriptive neighbors — past resemblance does not imply the same future outcome.',
     tip: 'Use analogues for context around the current setup, not as a second forecast.',
+    href: ROUTES.DAILY,
+    cta: 'Browse analogues',
   },
   {
     number: '04',
@@ -31,6 +39,8 @@ const lessons = [
     description:
       'Replay reconstructs a completed historical session, lets you lock an educational prediction, then reveals the walk-forward model outlook and realized outcome. Practice reading setups without live-market pressure.',
     tip: 'Lock your call before revealing — the point is to compare your reasoning with what the model and tape actually did.',
+    href: ROUTES.REPLAY,
+    cta: 'Open Replay Lab',
   },
   {
     number: '05',
@@ -38,6 +48,8 @@ const lessons = [
     description:
       'The monitor tracks how forecasts behave across horizons and rolling windows — accuracy, calibration, and drift cues. Reliability over time matters more than any single day’s probability.',
     tip: 'A well-calibrated model can still be wrong often; look for consistent edges versus majority-class baselines.',
+    href: ROUTES.MONITOR,
+    cta: 'Open Model Monitor',
   },
 ]
 
@@ -75,13 +87,19 @@ export function LearnPage() {
                     <span className="shrink-0 text-xs font-bold text-green-400/60">
                       {lesson.number}
                     </span>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <h3 className="text-sm font-semibold text-white">
                         {lesson.title}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
                         {lesson.description}
                       </p>
+                      <Link
+                        to={lesson.href}
+                        className="mt-3 inline-flex text-xs font-semibold text-[#00FFB2] transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                      >
+                        {lesson.cta} →
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -120,11 +138,19 @@ export function LearnPage() {
                           {lesson.description}
                         </p>
                       </div>
-                      <div className="mt-6 rounded-lg border border-green-500/10 bg-green-500/[0.04] px-4 py-3">
-                        <p className="text-xs text-green-400/80">
-                          <span className="font-semibold">Remember:</span>{' '}
-                          {lesson.tip}
-                        </p>
+                      <div className="mt-6 space-y-3">
+                        <div className="rounded-lg border border-green-500/10 bg-green-500/[0.04] px-4 py-3">
+                          <p className="text-xs text-green-400/80">
+                            <span className="font-semibold">Remember:</span>{' '}
+                            {lesson.tip}
+                          </p>
+                        </div>
+                        <Link
+                          to={lesson.href}
+                          className="inline-flex text-xs font-semibold text-[#00FFB2] transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                        >
+                          {lesson.cta} →
+                        </Link>
                       </div>
                     </div>
                   </Card>
