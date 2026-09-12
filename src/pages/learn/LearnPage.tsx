@@ -94,6 +94,10 @@ export function LearnPage() {
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
                         {lesson.description}
                       </p>
+                      <p className="mt-3 rounded-lg border border-green-500/10 bg-green-500/[0.04] px-3 py-2 text-xs leading-relaxed text-green-400/80">
+                        <span className="font-semibold">Remember:</span>{' '}
+                        {lesson.tip}
+                      </p>
                       <Link
                         to={lesson.href}
                         className="mt-3 inline-flex text-xs font-semibold text-[#00FFB2] transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
