@@ -75,13 +75,49 @@ export function LearnPage() {
           </div>
         </FadeContent>
 
+        <FadeContent delay={80} className="mt-8 lg:-translate-x-8">
+          <div className="max-w-2xl rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-4 sm:px-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-green-400/60">
+              Start here
+            </p>
+            <p className="mt-1 text-sm text-slate-400">
+              Suggested order — jump to a lesson, then open its surface when you
+              are ready.
+            </p>
+            <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2">
+              {lessons.map((lesson, index) => (
+                <li key={lesson.number} className="flex items-center gap-2">
+                  <a
+                    href={`#lesson-${lesson.number}`}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1.5 text-xs text-slate-300 transition-colors hover:border-[#00FFB2]/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                  >
+                    <span className="font-bold text-green-400/70">
+                      {lesson.number}
+                    </span>
+                    <span className="hidden sm:inline">{lesson.title}</span>
+                  </a>
+                  {index < lessons.length - 1 ? (
+                    <span
+                      aria-hidden
+                      className="text-[10px] text-slate-600"
+                    >
+                      →
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </FadeContent>
+
         <div className="mt-6 flex flex-col items-center lg:-translate-x-8 lg:flex-row lg:items-start lg:gap-16">
           <FadeContent className="w-full lg:w-1/2">
             <div className="space-y-4">
               {lessons.map((lesson) => (
                 <div
                   key={lesson.number}
-                  className="group rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 transition-all duration-300 hover:border-green-500/20 hover:bg-white/[0.04]"
+                  id={`lesson-${lesson.number}`}
+                  className="group scroll-mt-28 rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 transition-all duration-300 hover:border-green-500/20 hover:bg-white/[0.04]"
                 >
                   <div className="flex items-start gap-4">
                     <span className="shrink-0 text-xs font-bold text-green-400/60">
