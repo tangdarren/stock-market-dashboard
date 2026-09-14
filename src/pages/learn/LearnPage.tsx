@@ -53,6 +53,39 @@ const lessons = [
   },
 ]
 
+const glossary = [
+  {
+    term: 'prob_up',
+    definition:
+      'The model’s estimated probability that SPY finishes higher over the chosen horizon. It is a score for study — not a buy or sell instruction.',
+  },
+  {
+    term: 'Confidence',
+    definition:
+      'How far the probability sits from a coin flip. Low confidence usually means no strong directional edge, even if the lean is slightly up or down.',
+  },
+  {
+    term: 'Analogue',
+    definition:
+      'A past SPY session whose technical conditions look similar to today. Analogues show what happened next historically; they do not predict the future.',
+  },
+  {
+    term: 'Walk-forward',
+    definition:
+      'An evaluation style that trains only on earlier data and tests on later sessions in time order, so results are not inflated by peeking ahead.',
+  },
+  {
+    term: 'Calibration',
+    definition:
+      'Whether forecast probabilities match how often outcomes actually occur. A well-calibrated 60% call should be right about six times in ten.',
+  },
+  {
+    term: 'Feature drift',
+    definition:
+      'When today’s input patterns look unlike the data the model was trained on. Drift is a reliability warning, not an automatic forecast change.',
+  },
+]
+
 export function LearnPage() {
   usePageTitle('Learn')
 
@@ -199,6 +232,42 @@ export function LearnPage() {
             </div>
           </FadeContent>
         </div>
+
+        <FadeContent delay={120} className="mt-20 lg:-translate-x-8">
+          <section
+            aria-labelledby="learn-glossary-heading"
+            className="max-w-3xl border-t border-white/[0.04] pt-12"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00FFB2]/80">
+              Reference
+            </p>
+            <h2
+              id="learn-glossary-heading"
+              className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            >
+              Mini glossary
+            </h2>
+            <p className="mt-3 max-w-xl text-sm text-slate-500">
+              Short definitions for terms you will see across the dashboard,
+              Replay Lab, and Model Monitor.
+            </p>
+            <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {glossary.map((entry) => (
+                <div
+                  key={entry.term}
+                  className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4"
+                >
+                  <dt className="font-mono text-sm font-semibold text-white">
+                    {entry.term}
+                  </dt>
+                  <dd className="mt-2 text-xs leading-relaxed text-slate-500">
+                    {entry.definition}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </FadeContent>
       </div>
     </div>
   )
