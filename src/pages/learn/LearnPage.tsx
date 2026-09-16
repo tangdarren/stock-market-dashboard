@@ -1,9 +1,13 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { FadeContent } from '@/features/ui/components/FadeContent'
 import CardSwap, { Card } from '@/features/ui/components/CardSwap'
 import { ROUTES } from '@/lib/constants/routes'
+import { cn } from '@/lib/utils/cn'
 import '@/styles/card-swap.css'
+
+const LEARN_PROGRESS_STORAGE_KEY = 'spy-forecast-lab:learn-progress'
 
 const lessons = [
   {
@@ -86,8 +90,54 @@ const glossary = [
   },
 ]
 
+function readCompletedLessons(): Set<string> {
+  try {
+    const raw = window.localStorage.getItem(LEARN_PROGRESS_STORAGE_KEY)
+    if (!raw) return new Set()
+    const parsed = JSON.parse(raw) as unknown
+    if (!Array.isArray(parsed)) return new Set()
+    return new Set(parsed.filter((item): item is string => typeof item === 'string'))
+  } catch {
+    return new Set()
+  }
+}
+
+function writeCompletedLessons(completed: Set<string>) {
+  window.localStorage.setItem(
+    LEARN_PROGRESS_STORAGE_KEY,
+    JSON.stringify([...completed].sort()),
+  )
+}
+
 export function LearnPage() {
   usePageTitle('Learn')
+  const [completed, setCompleted] = useState<Set<string>>(() => new Set())
+
+  useEffect(() => {
+    setCompleted(readCompletedLessons())
+  }, [])
+
+  const completedCount = useMemo(
+    () => lessons.filter((lesson) => completed.has(lesson.number)).length,
+    [completed],
+  )
+  const progressPct = Math.round((completedCount / lessons.length) * 100)
+
+  const toggleLesson = useCallback((number: string) => {
+    setCompleted((prev) => {
+      const next = new Set(prev)
+      if (next.has(number)) next.delete(number)
+      else next.add(number)
+      writeCompletedLessons(next)
+      return next
+    })
+  }, [])
+
+  const clearProgress = useCallback(() => {
+    const empty = new Set<string>()
+    writeCompletedLessons(empty)
+    setCompleted(empty)
+  }, [])
 
   return (
     <div className="min-h-screen pt-28 pb-24">
@@ -108,7 +158,44 @@ export function LearnPage() {
           </div>
         </FadeContent>
 
-        <FadeContent delay={80} className="mt-8 lg:-translate-x-8">
+        <FadeContent delay={60} className="mt-8 max-w-2xl lg:-translate-x-8">
+          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-4 sm:px-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-green-400/60">
+                  Study progress
+                </p>
+                <p className="mt-1 text-sm text-slate-300">
+                  {completedCount} of {lessons.length} lessons marked done
+                </p>
+              </div>
+              {completedCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={clearProgress}
+                  className="text-xs font-medium text-slate-500 transition-colors hover:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                >
+                  Clear progress
+                </button>
+              ) : null}
+            </div>
+            <div
+              className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPct}
+              aria-label="Learn lesson progress"
+            >
+              <div
+                className="h-full rounded-full bg-[#00FFB2] transition-[width] duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
+        </FadeContent>
+
+        <FadeContent delay={80} className="mt-6 lg:-translate-x-8">
           <div className="max-w-2xl rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-4 sm:px-5">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-green-400/60">
               Start here
@@ -118,27 +205,40 @@ export function LearnPage() {
               are ready.
             </p>
             <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2">
-              {lessons.map((lesson, index) => (
-                <li key={lesson.number} className="flex items-center gap-2">
-                  <a
-                    href={`#lesson-${lesson.number}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1.5 text-xs text-slate-300 transition-colors hover:border-[#00FFB2]/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
-                  >
-                    <span className="font-bold text-green-400/70">
-                      {lesson.number}
-                    </span>
-                    <span className="hidden sm:inline">{lesson.title}</span>
-                  </a>
-                  {index < lessons.length - 1 ? (
-                    <span
-                      aria-hidden
-                      className="text-[10px] text-slate-600"
+              {lessons.map((lesson, index) => {
+                const done = completed.has(lesson.number)
+                return (
+                  <li key={lesson.number} className="flex items-center gap-2">
+                    <a
+                      href={`#lesson-${lesson.number}`}
+                      className={cn(
+                        'inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60',
+                        done
+                          ? 'border-[#00FFB2]/35 bg-[#00FFB2]/[0.08] text-white'
+                          : 'border-white/[0.06] bg-white/[0.03] text-slate-300 hover:border-[#00FFB2]/30 hover:text-white',
+                      )}
                     >
-                      →
-                    </span>
-                  ) : null}
-                </li>
-              ))}
+                      <span className="font-bold text-green-400/70">
+                        {lesson.number}
+                      </span>
+                      <span className="hidden sm:inline">{lesson.title}</span>
+                      {done ? (
+                        <span className="text-[10px] font-semibold text-[#00FFB2]">
+                          Done
+                        </span>
+                      ) : null}
+                    </a>
+                    {index < lessons.length - 1 ? (
+                      <span
+                        aria-hidden
+                        className="text-[10px] text-slate-600"
+                      >
+                        →
+                      </span>
+                    ) : null}
+                  </li>
+                )
+              })}
             </ol>
           </div>
         </FadeContent>
@@ -146,37 +246,62 @@ export function LearnPage() {
         <div className="mt-6 flex flex-col items-center lg:-translate-x-8 lg:flex-row lg:items-start lg:gap-16">
           <FadeContent className="w-full lg:w-1/2">
             <div className="space-y-4">
-              {lessons.map((lesson) => (
-                <div
-                  key={lesson.number}
-                  id={`lesson-${lesson.number}`}
-                  className="group scroll-mt-28 rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 transition-all duration-300 hover:border-green-500/20 hover:bg-white/[0.04]"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="shrink-0 text-xs font-bold text-green-400/60">
-                      {lesson.number}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-sm font-semibold text-white">
-                        {lesson.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                        {lesson.description}
-                      </p>
-                      <p className="mt-3 rounded-lg border border-green-500/10 bg-green-500/[0.04] px-3 py-2 text-xs leading-relaxed text-green-400/80">
-                        <span className="font-semibold">Remember:</span>{' '}
-                        {lesson.tip}
-                      </p>
-                      <Link
-                        to={lesson.href}
-                        className="mt-3 inline-flex text-xs font-semibold text-[#00FFB2] transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
-                      >
-                        {lesson.cta} →
-                      </Link>
+              {lessons.map((lesson) => {
+                const done = completed.has(lesson.number)
+                return (
+                  <div
+                    key={lesson.number}
+                    id={`lesson-${lesson.number}`}
+                    className={cn(
+                      'group scroll-mt-28 rounded-xl border p-5 transition-all duration-300',
+                      done
+                        ? 'border-[#00FFB2]/25 bg-[#00FFB2]/[0.04]'
+                        : 'border-white/[0.06] bg-white/[0.02] hover:border-green-500/20 hover:bg-white/[0.04]',
+                    )}
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="shrink-0 text-xs font-bold text-green-400/60">
+                        {lesson.number}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-sm font-semibold text-white">
+                            {lesson.title}
+                          </h3>
+                          {done ? (
+                            <span className="rounded-full border border-[#00FFB2]/30 bg-[#00FFB2]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#00FFB2]">
+                              Done
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                          {lesson.description}
+                        </p>
+                        <p className="mt-3 rounded-lg border border-green-500/10 bg-green-500/[0.04] px-3 py-2 text-xs leading-relaxed text-green-400/80">
+                          <span className="font-semibold">Remember:</span>{' '}
+                          {lesson.tip}
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-center gap-3">
+                          <Link
+                            to={lesson.href}
+                            className="inline-flex text-xs font-semibold text-[#00FFB2] transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                          >
+                            {lesson.cta} →
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => toggleLesson(lesson.number)}
+                            aria-pressed={done}
+                            className="inline-flex text-xs font-medium text-slate-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                          >
+                            {done ? 'Mark incomplete' : 'Mark complete'}
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </FadeContent>
 
