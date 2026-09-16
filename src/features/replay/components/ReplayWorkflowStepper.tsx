@@ -80,9 +80,17 @@ export function ReplayWorkflowStepper({ phase }: ReplayWorkflowStepperProps) {
           )
         })}
       </ol>
-      <p className="text-sm text-slate-300" data-testid="workflow-instruction">
-        {PHASE_INSTRUCTIONS[phase]}
-      </p>
+      <div
+        className="rounded-xl border border-[#00FFB2]/20 bg-[#00FFB2]/[0.06] px-4 py-3"
+        data-testid="workflow-next-hint"
+      >
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#00FFB2]/80">
+          What to do next
+        </p>
+        <p className="mt-1.5 text-sm text-slate-200" data-testid="workflow-instruction">
+          {PHASE_INSTRUCTIONS[phase]}
+        </p>
+      </div>
     </nav>
   )
 }

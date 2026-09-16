@@ -20,6 +20,8 @@ describe('ReplayWorkflowStepper', () => {
     const upcoming = screen.getByText(/^prediction locked$/i).closest('li')
     expect(upcoming).toHaveAttribute('data-state', 'upcoming')
 
+    expect(screen.getByText(/^what to do next$/i)).toBeInTheDocument()
+    expect(screen.getByTestId('workflow-next-hint')).toBeInTheDocument()
     expect(screen.getByTestId('workflow-instruction')).toHaveTextContent(
       /choose a horizon and direction/i,
     )
