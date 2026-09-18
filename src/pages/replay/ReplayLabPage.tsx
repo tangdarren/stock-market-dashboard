@@ -264,12 +264,18 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
             </GlassCard>
 
             <GlassCard className="p-6 sm:p-8">
-              <h2 className="text-lg font-semibold text-white">Selected session</h2>
-              <p className="mt-2 text-sm text-slate-400">
-                Data available through{' '}
-                <span className="font-medium text-slate-200">{selectedDate}</span>. Pre-reveal
-                market context only — no model probabilities or future outcomes.
-              </p>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="text-lg font-semibold text-white">Selected session</h2>
+                  <p className="mt-2 text-sm text-slate-400">
+                    Data available through{' '}
+                    <span className="font-medium text-slate-200">{selectedDate}</span>.
+                    Pre-reveal market context only — no model probabilities or
+                    future outcomes.
+                  </p>
+                </div>
+                <CopySessionDateButton date={selectedDate} />
+              </div>
               <div className="mt-6">
                 <ReplaySessionSummary session={session} />
               </div>
@@ -365,5 +371,51 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
         </FadeContent>
       </div>
     </div>
+  )
+}
+
+function CopySessionDateButton({ date }: { date: string }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+
+  useEffect(() => {
+    if (status === 'idle') return
+    const id = window.setTimeout(() => setStatus('idle'), 2000)
+    return () => window.clearTimeout(id)
+  }, [status])
+
+  async function copyDate() {
+    try {
+      if (typeof navigator.clipboard?.writeText !== 'function') {
+        setStatus('failed')
+        return
+      }
+      await navigator.clipboard.writeText(date)
+      setStatus('copied')
+    } catch {
+      setStatus('failed')
+    }
+  }
+
+  const label =
+    status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy date'
+  const ariaLabel =
+    status === 'copied'
+      ? `Session date ${date} copied to clipboard`
+      : status === 'failed'
+        ? 'Could not copy session date'
+        : `Copy session date ${date}`
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        void copyDate()
+      }}
+      aria-label={ariaLabel}
+      aria-live="polite"
+      className="inline-flex shrink-0 items-center rounded-lg border border-white/[0.1] bg-white/[0.03] px-3 py-2 text-sm text-slate-200 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+    >
+      {label}
+    </button>
   )
 }
