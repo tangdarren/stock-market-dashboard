@@ -26,6 +26,7 @@ import {
 import { useSimulatedDataMode } from '@/features/simulated/useSimulatedDataMode'
 import { SimulatedDataNotice } from '@/features/simulated/SimulatedDataNotice'
 import { BackendUnavailableError } from '@/lib/api/client'
+import { ROUTES } from '@/lib/constants/routes'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { cn } from '@/lib/utils/cn'
 
@@ -299,7 +300,10 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
                     future outcomes.
                   </p>
                 </div>
-                <CopySessionDateButton date={selectedDate} />
+                <div className="flex flex-wrap items-center gap-2">
+                  <CopySessionDateButton date={selectedDate} />
+                  <ShareSessionLinkButton date={selectedDate} />
+                </div>
               </div>
               <div className="mt-6">
                 <ReplaySessionSummary session={session} />
@@ -399,7 +403,25 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
   )
 }
 
-function CopySessionDateButton({ date }: { date: string }) {
+function buildReplayShareUrl(date: string): string {
+  const url = new URL(ROUTES.REPLAY, window.location.origin)
+  url.searchParams.set('date', date)
+  return url.toString()
+}
+
+function ClipboardActionButton({
+  text,
+  idleLabel,
+  copiedAriaLabel,
+  failedAriaLabel,
+  idleAriaLabel,
+}: {
+  text: string
+  idleLabel: string
+  copiedAriaLabel: string
+  failedAriaLabel: string
+  idleAriaLabel: string
+}) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
@@ -408,13 +430,13 @@ function CopySessionDateButton({ date }: { date: string }) {
     return () => window.clearTimeout(id)
   }, [status])
 
-  async function copyDate() {
+  async function copyText() {
     try {
       if (typeof navigator.clipboard?.writeText !== 'function') {
         setStatus('failed')
         return
       }
-      await navigator.clipboard.writeText(date)
+      await navigator.clipboard.writeText(text)
       setStatus('copied')
     } catch {
       setStatus('failed')
@@ -422,19 +444,19 @@ function CopySessionDateButton({ date }: { date: string }) {
   }
 
   const label =
-    status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy date'
+    status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : idleLabel
   const ariaLabel =
     status === 'copied'
-      ? `Session date ${date} copied to clipboard`
+      ? copiedAriaLabel
       : status === 'failed'
-        ? 'Could not copy session date'
-        : `Copy session date ${date}`
+        ? failedAriaLabel
+        : idleAriaLabel
 
   return (
     <button
       type="button"
       onClick={() => {
-        void copyDate()
+        void copyText()
       }}
       aria-label={ariaLabel}
       aria-live="polite"
@@ -442,5 +464,29 @@ function CopySessionDateButton({ date }: { date: string }) {
     >
       {label}
     </button>
+  )
+}
+
+function CopySessionDateButton({ date }: { date: string }) {
+  return (
+    <ClipboardActionButton
+      text={date}
+      idleLabel="Copy date"
+      idleAriaLabel={`Copy session date ${date}`}
+      copiedAriaLabel={`Session date ${date} copied to clipboard`}
+      failedAriaLabel="Could not copy session date"
+    />
+  )
+}
+
+function ShareSessionLinkButton({ date }: { date: string }) {
+  return (
+    <ClipboardActionButton
+      text={buildReplayShareUrl(date)}
+      idleLabel="Copy link"
+      idleAriaLabel={`Copy share link for session ${date}`}
+      copiedAriaLabel={`Share link for ${date} copied to clipboard`}
+      failedAriaLabel="Could not copy share link"
+    />
   )
 }
