@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { FadeContent } from '@/features/ui/components/FadeContent'
 import { GlassCard } from '@/features/ui/components/GlassCard'
 import { ReplayIndicatorsPanel } from '@/features/replay/components/ReplayIndicatorsPanel'
@@ -17,7 +18,11 @@ import { useReplayPrediction } from '@/features/replay/hooks/useReplayPrediction
 import { useReplayResult } from '@/features/replay/hooks/useReplayResult'
 import { useReplaySession } from '@/features/replay/hooks/useReplaySession'
 import type { ReplaySessionRequest } from '@/features/replay/api/types'
-import { isValidIsoDate, normalizeDateInput } from '@/features/replay/utils/dateValidation'
+import {
+  isValidIsoDate,
+  normalizeDateInput,
+  readDateQueryParam,
+} from '@/features/replay/utils/dateValidation'
 import { useSimulatedDataMode } from '@/features/simulated/useSimulatedDataMode'
 import { SimulatedDataNotice } from '@/features/simulated/SimulatedDataNotice'
 import { BackendUnavailableError } from '@/lib/api/client'
@@ -32,14 +37,32 @@ export function ReplayLabPage() {
 }
 
 function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
-  // Load a random eligible session on first open.
-  const [request, setRequest] = useState<ReplaySessionRequest>({
-    kind: 'random',
-    nonce: 0,
-  })
-  const [draftDate, setDraftDate] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const initialDateQuery = readDateQueryParam(searchParams.get('date'))
+
+  // Prefer ?date=YYYY-MM-DD when present; otherwise load a random session.
+  const [request, setRequest] = useState<ReplaySessionRequest>(() =>
+    initialDateQuery.date
+      ? { kind: 'date', date: initialDateQuery.date, nonce: 0 }
+      : { kind: 'random', nonce: 0 },
+  )
+  const [draftDate, setDraftDate] = useState(initialDateQuery.date ?? '')
   const [editingDate, setEditingDate] = useState(false)
-  const [clientError, setClientError] = useState<string | null>(null)
+  const [clientError, setClientError] = useState<string | null>(
+    initialDateQuery.invalid ? 'Enter a valid date as YYYY-MM-DD.' : null,
+  )
+
+  const writeDateQuery = (date: string | null) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        if (date) next.set('date', date)
+        else next.delete('date')
+        return next
+      },
+      { replace: true },
+    )
+  }
 
   const prediction = useReplayPrediction()
   const {
@@ -154,6 +177,7 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
     setDraftDate(date)
     setEditingDate(false)
     resetPredictionWorkflow()
+    writeDateQuery(date)
     setRequest((prev) => ({ kind: 'date', date, nonce: prev.nonce + 1 }))
   }
 
@@ -162,6 +186,7 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
     setDraftDate('')
     setEditingDate(false)
     resetPredictionWorkflow()
+    writeDateQuery(null)
     setRequest((prev) => ({ kind: 'random', nonce: prev.nonce + 1 }))
   }
 

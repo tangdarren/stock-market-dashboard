@@ -15,3 +15,18 @@ export function isValidIsoDate(value: string): boolean {
 export function normalizeDateInput(value: string): string {
   return value.trim()
 }
+
+/** Parse a Replay Lab `?date=` query value into a usable ISO date. */
+export function readDateQueryParam(value: string | null): {
+  date: string | null
+  invalid: boolean
+} {
+  if (value == null || value.trim() === '') {
+    return { date: null, invalid: false }
+  }
+  const date = normalizeDateInput(value)
+  if (!isValidIsoDate(date)) {
+    return { date: null, invalid: true }
+  }
+  return { date, invalid: false }
+}
