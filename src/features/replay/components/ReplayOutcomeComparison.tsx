@@ -13,6 +13,7 @@ import {
   type LockedReplayPrediction,
   type ReplayForecastHorizon,
 } from '../utils/prediction'
+import { summarizeReplayReveal } from '../utils/summarizeReplayReveal'
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0c14]'
@@ -125,6 +126,13 @@ export function ReplayOutcomeComparison({
           Your locked forecast versus the walk-forward model and the realized move.
         </p>
       </div>
+
+      <p
+        className="mt-5 rounded-xl border border-[#00FFB2]/20 bg-[#00FFB2]/[0.06] px-4 py-3 text-sm leading-relaxed text-slate-100"
+        data-testid="reveal-summary"
+      >
+        {summarizeReplayReveal(prediction, primary)}
+      </p>
 
       <dl className="mt-6 grid gap-3 sm:grid-cols-2">
         <CompareItem label="Your direction" value={directionLabel(prediction.direction)} />
