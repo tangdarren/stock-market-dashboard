@@ -80,6 +80,17 @@ export function ReplayPredictionForm({
         </p>
       </div>
 
+      {!frozen ? (
+        <PreLockChecklist
+          horizonReady={draft.horizon != null}
+          directionReady={draft.direction != null}
+          confidenceReady={draft.confidence != null}
+          confidence={confidence}
+          horizon={draft.horizon}
+          direction={draft.direction}
+        />
+      ) : null}
+
       <fieldset disabled={frozen} className="space-y-3 disabled:opacity-80">
         <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
           Forecast horizon
@@ -236,6 +247,85 @@ export function ReplayPredictionForm({
         </div>
       ) : null}
     </section>
+  )
+}
+
+function PreLockChecklist({
+  horizonReady,
+  directionReady,
+  confidenceReady,
+  confidence,
+  horizon,
+  direction,
+}: {
+  horizonReady: boolean
+  directionReady: boolean
+  confidenceReady: boolean
+  confidence: number
+  horizon: ReplayForecastHorizon | null
+  direction: ReplayDirection | null
+}) {
+  const items = [
+    {
+      id: 'horizon',
+      ready: horizonReady,
+      label: 'Horizon',
+      detail: horizonReady && horizon != null ? horizonLabel(horizon) : 'Pick 1-day or 5-day',
+    },
+    {
+      id: 'direction',
+      ready: directionReady,
+      label: 'Direction',
+      detail: directionReady && direction != null ? direction.toUpperCase() : 'Choose up or down',
+    },
+    {
+      id: 'confidence',
+      ready: confidenceReady,
+      label: 'Confidence',
+      detail: confidenceReady ? `${confidence}%` : 'Set confidence',
+    },
+  ] as const
+
+  return (
+    <div
+      className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3"
+      data-testid="pre-lock-checklist"
+    >
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+        Before you lock
+      </p>
+      <ul className="mt-3 space-y-2">
+        {items.map((item) => (
+          <li key={item.id} className="flex items-start gap-2 text-sm">
+            <span
+              aria-hidden
+              className={cn(
+                'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold',
+                item.ready
+                  ? 'border-[#00FFB2]/50 bg-[#00FFB2]/15 text-[#00FFB2]'
+                  : 'border-white/15 text-slate-600',
+              )}
+            >
+              {item.ready ? '✓' : ''}
+            </span>
+            <span className="min-w-0">
+              <span
+                className={cn(
+                  'font-medium',
+                  item.ready ? 'text-slate-200' : 'text-slate-400',
+                )}
+              >
+                {item.label}
+              </span>
+              <span className="mt-0.5 block text-xs text-slate-500">{item.detail}</span>
+            </span>
+            <span className="sr-only">
+              {item.ready ? `${item.label} ready` : `${item.label} incomplete`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

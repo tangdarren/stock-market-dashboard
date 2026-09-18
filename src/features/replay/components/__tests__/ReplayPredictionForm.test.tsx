@@ -24,6 +24,42 @@ describe('ReplayPredictionForm', () => {
     expect(input).toHaveAttribute('aria-valuetext', '50 percent')
   })
 
+  it('shows a before-you-lock checklist that fills in as choices are made', () => {
+    const { rerender } = render(
+      <ReplayPredictionForm
+        draft={{ horizon: null, direction: null, confidence: CONFIDENCE_MIN }}
+        frozen={false}
+        canLock={false}
+        onHorizonChange={vi.fn()}
+        onDirectionChange={vi.fn()}
+        onConfidenceChange={vi.fn()}
+        onLock={vi.fn()}
+      />,
+    )
+
+    const checklist = screen.getByTestId('pre-lock-checklist')
+    expect(checklist).toHaveTextContent(/pick 1-day or 5-day/i)
+    expect(checklist).toHaveTextContent(/choose up or down/i)
+    expect(checklist).toHaveTextContent('50%')
+
+    rerender(
+      <ReplayPredictionForm
+        draft={{ horizon: 1, direction: 'up', confidence: 70 }}
+        frozen={false}
+        canLock={true}
+        onHorizonChange={vi.fn()}
+        onDirectionChange={vi.fn()}
+        onConfidenceChange={vi.fn()}
+        onLock={vi.fn()}
+      />,
+    )
+
+    const filled = screen.getByTestId('pre-lock-checklist')
+    expect(filled).toHaveTextContent(/one trading session/i)
+    expect(filled).toHaveTextContent('UP')
+    expect(filled).toHaveTextContent('70%')
+  })
+
   it('applies visible option classes and selected direction treatments', async () => {
     const user = userEvent.setup()
     const onHorizonChange = vi.fn()
