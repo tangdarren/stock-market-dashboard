@@ -263,6 +263,12 @@ function AttemptCard({ attempt }: { attempt: ReplayAttempt }) {
         </p>
       </div>
 
+      {attempt.note ? (
+        <p className="mt-3 rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-xs leading-relaxed text-slate-400">
+          <span className="font-semibold text-slate-300">Note:</span> {attempt.note}
+        </p>
+      ) : null}
+
       <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
         <div>
           <dt className="text-slate-500">Horizon</dt>

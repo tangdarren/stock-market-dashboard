@@ -14,18 +14,28 @@ export function createAttemptId(): string {
   return `attempt-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
 }
 
+export const REPLAY_ATTEMPT_NOTE_MAX = 280
+
 export interface BuildAttemptInput {
   id: string
   replayDate: string
   prediction: LockedReplayPrediction
   outcome: ReplayHorizonOutcome
   completedAt?: string
+  note?: string | null
+}
+
+export function normalizeAttemptNote(value: string | null | undefined): string | undefined {
+  if (value == null) return undefined
+  const trimmed = value.trim().slice(0, REPLAY_ATTEMPT_NOTE_MAX)
+  return trimmed.length > 0 ? trimmed : undefined
 }
 
 /** Build a completed history attempt from a locked prediction and reveal outcome. */
 export function buildReplayAttempt(input: BuildAttemptInput): ReplayAttempt {
   const { id, replayDate, prediction, outcome } = input
   const userCorrect = prediction.direction === outcome.direction_actual
+  const note = normalizeAttemptNote(input.note)
   return {
     id,
     replayDate,
@@ -41,5 +51,6 @@ export function buildReplayAttempt(input: BuildAttemptInput): ReplayAttempt {
     modelCorrect: outcome.correct,
     brierScore: brierScore(prediction.probUp, outcome.direction_actual),
     completedAt: input.completedAt ?? new Date().toISOString(),
+    ...(note ? { note } : {}),
   }
 }

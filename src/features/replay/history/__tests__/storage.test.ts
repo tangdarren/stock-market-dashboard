@@ -47,6 +47,18 @@ describe('history serialization and parsing', () => {
     expect(parseHistory(raw)).toEqual(history)
   })
 
+  it('preserves optional attempt notes', () => {
+    const history = {
+      version: REPLAY_HISTORY_SCHEMA_VERSION,
+      attempts: [sampleAttempt({ note: 'Gap filled, faded strength.' })],
+    }
+    expect(parseHistory(serializeHistory(history))).toEqual(history)
+    expect(normalizeAttempt(sampleAttempt({ note: '  keep me  ' }))?.note).toBe(
+      'keep me',
+    )
+    expect(normalizeAttempt(sampleAttempt({ note: '   ' }))?.note).toBeUndefined()
+  })
+
   it('returns empty history for malformed JSON', () => {
     expect(parseHistory('{not-json')).toEqual(emptyHistory())
     expect(parseHistory(null)).toEqual(emptyHistory())

@@ -215,6 +215,11 @@ export function normalizeAttempt(value: unknown): ReplayAttempt | null {
     return null
   }
 
+  const note =
+    typeof raw.note === 'string'
+      ? raw.note.trim().slice(0, 280) || undefined
+      : undefined
+
   return {
     id,
     replayDate,
@@ -230,6 +235,7 @@ export function normalizeAttempt(value: unknown): ReplayAttempt | null {
     modelCorrect,
     brierScore,
     completedAt,
+    ...(note ? { note } : {}),
   }
 }
 

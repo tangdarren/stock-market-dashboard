@@ -1,4 +1,9 @@
-export { buildReplayAttempt, createAttemptId } from './buildAttempt'
+export {
+  buildReplayAttempt,
+  createAttemptId,
+  normalizeAttemptNote,
+  REPLAY_ATTEMPT_NOTE_MAX,
+} from './buildAttempt'
 export {
   actualTarget,
   averageBrierScore,

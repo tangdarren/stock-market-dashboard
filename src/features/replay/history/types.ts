@@ -35,6 +35,8 @@ export interface ReplayAttempt {
   brierScore: number
   /** ISO-8601 completion timestamp. */
   completedAt: string
+  /** Optional learner note captured before reveal (local only). */
+  note?: string
 }
 
 export interface ReplayHistoryPayload {

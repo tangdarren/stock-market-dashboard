@@ -48,4 +48,30 @@ describe('buildReplayAttempt', () => {
       completedAt: '2024-09-16T21:00:00.000Z',
     })
   })
+
+  it('stores a trimmed optional study note', () => {
+    const attempt = buildReplayAttempt({
+      id: 'reveal-note',
+      replayDate: '2024-09-16',
+      prediction: {
+        horizon: 1,
+        direction: 'up',
+        confidence: 55,
+        probUp: 0.55,
+      },
+      outcome: {
+        horizon_days: 1,
+        prob_up: 0.51,
+        direction_predicted: 'up',
+        realized_return: 0.002,
+        direction_actual: 'up',
+        predicted: 1,
+        actual: 1,
+        correct: true,
+      },
+      note: '  RSI cooled off  ',
+    })
+
+    expect(attempt.note).toBe('RSI cooled off')
+  })
 })

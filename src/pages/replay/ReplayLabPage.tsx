@@ -12,7 +12,10 @@ import { ReplaySessionControls } from '@/features/replay/components/ReplaySessio
 import { ReplaySessionSummary } from '@/features/replay/components/ReplaySessionSummary'
 import { ReplayStatusPanel } from '@/features/replay/components/ReplayStatusPanel'
 import { ReplayWorkflowStepper } from '@/features/replay/components/ReplayWorkflowStepper'
-import { buildReplayAttempt } from '@/features/replay/history'
+import {
+  buildReplayAttempt,
+  REPLAY_ATTEMPT_NOTE_MAX,
+} from '@/features/replay/history'
 import { useReplayHistory } from '@/features/replay/hooks/useReplayHistory'
 import { useReplayPrediction } from '@/features/replay/hooks/useReplayPrediction'
 import { useReplayResult } from '@/features/replay/hooks/useReplayResult'
@@ -49,6 +52,7 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
   )
   const [draftDate, setDraftDate] = useState(initialDateQuery.date ?? '')
   const [editingDate, setEditingDate] = useState(false)
+  const [attemptNote, setAttemptNote] = useState('')
   const [clientError, setClientError] = useState<string | null>(
     initialDateQuery.invalid ? 'Enter a valid date as YYYY-MM-DD.' : null,
   )
@@ -132,6 +136,7 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
       replayDate: selectedDate,
       prediction: locked,
       outcome,
+      note: attemptNote,
     })
     const appendResult = recordAttempt(attempt)
     if (appendResult.status === 'added' || appendResult.status === 'duplicate') {
@@ -144,6 +149,7 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
     selectedDate,
     resultQuery.data,
     recordAttempt,
+    attemptNote,
   ])
 
   const serverDate =
@@ -153,6 +159,7 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
   const dateInput = editingDate ? draftDate : (serverDate ?? draftDate)
 
   const resetPredictionWorkflow = () => {
+    setAttemptNote('')
     reset()
   }
 
@@ -362,9 +369,18 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
                   canCancel={canCancel && phase === 'locked'}
                   canRestart={canRestart}
                   canReveal={canReveal}
+                  note={attemptNote}
+                  noteMaxLength={REPLAY_ATTEMPT_NOTE_MAX}
+                  onNoteChange={setAttemptNote}
                   onReveal={requestReveal}
-                  onCancel={cancelLock}
-                  onRestart={restart}
+                  onCancel={() => {
+                    setAttemptNote('')
+                    cancelLock()
+                  }}
+                  onRestart={() => {
+                    setAttemptNote('')
+                    restart()
+                  }}
                 />
               ) : null}
 
@@ -382,7 +398,10 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
                   onRetry={() => {
                     void resultQuery.refetch()
                   }}
-                  onRestart={restart}
+                  onRestart={() => {
+                    setAttemptNote('')
+                    restart()
+                  }}
                 />
               ) : null}
             </GlassCard>

@@ -16,6 +16,9 @@ interface ReplayLockedPredictionProps {
   canCancel: boolean
   canRestart: boolean
   canReveal: boolean
+  note: string
+  noteMaxLength: number
+  onNoteChange: (note: string) => void
   onReveal: () => void
   onCancel: () => void
   onRestart: () => void
@@ -28,6 +31,9 @@ export function ReplayLockedPrediction({
   canCancel,
   canRestart,
   canReveal,
+  note,
+  noteMaxLength,
+  onNoteChange,
   onReveal,
   onCancel,
   onRestart,
@@ -56,6 +62,33 @@ export function ReplayLockedPrediction({
           mono
         />
       </dl>
+
+      <div className="mt-5">
+        <label
+          htmlFor="replay-attempt-note"
+          className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500"
+        >
+          Study note (optional)
+        </label>
+        <textarea
+          id="replay-attempt-note"
+          value={note}
+          maxLength={noteMaxLength}
+          disabled={revealRequested}
+          onChange={(event) => onNoteChange(event.target.value)}
+          rows={3}
+          placeholder="Why did you lean this way? Saved locally with the attempt."
+          className={cn(
+            'mt-2 w-full resize-y rounded-xl border border-white/[0.1] bg-black/20 px-3 py-2 text-sm text-slate-200',
+            'placeholder:text-slate-600',
+            focusRing,
+            revealRequested && 'cursor-not-allowed opacity-70',
+          )}
+        />
+        <p className="mt-1 text-[11px] text-slate-600">
+          {note.trim().length}/{noteMaxLength} · write before revealing
+        </p>
+      </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {canReveal ? (
