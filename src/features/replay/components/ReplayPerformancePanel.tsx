@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { cn } from '@/lib/utils/cn'
 import { formatPercent, formatProbability } from '@/features/forecast/utils/format'
 import type { ReplayAttempt, ReplayPerformanceSummary } from '../history'
@@ -7,6 +7,23 @@ import { formatReplayCalendarDate } from '../utils/formatReplayDate'
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0c14]'
+
+type AttemptResultFilter = 'all' | 'correct' | 'incorrect'
+
+const RESULT_FILTERS: { id: AttemptResultFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'correct', label: 'Correct' },
+  { id: 'incorrect', label: 'Incorrect' },
+]
+
+export function filterAttemptsByResult(
+  attempts: readonly ReplayAttempt[],
+  filter: AttemptResultFilter,
+): ReplayAttempt[] {
+  if (filter === 'correct') return attempts.filter((attempt) => attempt.userCorrect)
+  if (filter === 'incorrect') return attempts.filter((attempt) => !attempt.userCorrect)
+  return [...attempts]
+}
 
 interface ReplayPerformancePanelProps {
   summary: ReplayPerformanceSummary
@@ -20,8 +37,13 @@ export function ReplayPerformancePanel({
   onClear,
 }: ReplayPerformancePanelProps) {
   const [confirmingClear, setConfirmingClear] = useState(false)
+  const [resultFilter, setResultFilter] = useState<AttemptResultFilter>('all')
   const confirmButtonRef = useRef<HTMLButtonElement>(null)
   const statusId = useId()
+  const filteredRecent = useMemo(
+    () => filterAttemptsByResult(recent, resultFilter),
+    [recent, resultFilter],
+  )
 
   useEffect(() => {
     if (confirmingClear) {
@@ -137,17 +159,57 @@ export function ReplayPerformancePanel({
       </dl>
 
       <div>
-        <h3 className="text-sm font-semibold text-white">Recent attempts</h3>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-sm font-semibold text-white">Recent attempts</h3>
+          {recent.length > 0 ? (
+            <div
+              role="group"
+              aria-label="Filter attempts by result"
+              className="flex flex-wrap gap-1.5"
+            >
+              {RESULT_FILTERS.map((option) => {
+                const selected = resultFilter === option.id
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setResultFilter(option.id)}
+                    className={cn(
+                      'rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors',
+                      focusRing,
+                      selected
+                        ? 'border-[#00FFB2]/45 bg-[#00FFB2]/15 text-[#00FFB2]'
+                        : 'border-white/[0.1] bg-white/[0.03] text-slate-400 hover:border-white/[0.18] hover:text-slate-200',
+                    )}
+                  >
+                    {option.label}
+                  </button>
+                )
+              })}
+            </div>
+          ) : null}
+        </div>
+
         {recent.length === 0 ? (
           <p className="mt-2 text-sm text-slate-500">
             No completed forecasts yet. Lock a prediction and reveal an outcome to
             start tracking.
           </p>
+        ) : filteredRecent.length === 0 ? (
+          <p className="mt-2 text-sm text-slate-500" role="status">
+            No {resultFilter} attempts in recent history.
+          </p>
         ) : (
           <>
+            <p className="mt-2 text-xs text-slate-500">
+              Showing {filteredRecent.length} of {recent.length} recent
+              {resultFilter === 'all' ? '' : ` · ${resultFilter} only`}
+            </p>
+
             {/* Mobile-friendly stacked cards */}
             <ul className="mt-3 space-y-3 md:hidden" aria-label="Recent replay attempts">
-              {recent.map((attempt) => (
+              {filteredRecent.map((attempt) => (
                 <li key={attempt.id}>
                   <AttemptCard attempt={attempt} />
                 </li>
@@ -187,7 +249,7 @@ export function ReplayPerformancePanel({
                   </tr>
                 </thead>
                 <tbody>
-                  {recent.map((attempt) => (
+                  {filteredRecent.map((attempt) => (
                     <tr
                       key={attempt.id}
                       className="border-b border-white/[0.05] text-slate-300"
