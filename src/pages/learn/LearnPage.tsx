@@ -16,7 +16,7 @@ const lessons = [
     description:
       'Tempest estimates whether SPY’s next close finishes higher over one session and over five sessions. Each outlook is a probability, not a trade signal — low confidence often means “no strong edge.”',
     tip: 'Read both horizons together. A strong 1-day lean with a flat 5-day outlook is still just a short-horizon study case.',
-    href: ROUTES.DAILY,
+    href: `${ROUTES.DAILY}#outlook`,
     cta: 'Open Market Outlook',
   },
   {
@@ -25,7 +25,7 @@ const lessons = [
     description:
       'Every forecast lists the technical drivers that pushed the model — returns, moving-average distance, RSI, volatility, volume, and more. Factors are correlational: they show what the model responded to, not why price moved.',
     tip: 'If the top factors look noisy or conflicting, treat the probability as less trustworthy.',
-    href: ROUTES.DAILY,
+    href: `${ROUTES.DAILY}#explanation`,
     cta: 'See forecast factors',
   },
   {
@@ -34,7 +34,7 @@ const lessons = [
     description:
       'Analogues find prior SPY sessions with similar momentum, volatility, and volume conditions, then show what happened next. They are descriptive neighbors — past resemblance does not imply the same future outcome.',
     tip: 'Use analogues for context around the current setup, not as a second forecast.',
-    href: ROUTES.DAILY,
+    href: `${ROUTES.DAILY}#historical-matches`,
     cta: 'Browse analogues',
   },
   {
