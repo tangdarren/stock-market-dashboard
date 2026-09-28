@@ -1,6 +1,9 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
+import { Route, Routes } from 'react-router-dom'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MainLayout } from '@/app/layouts/MainLayout'
 import { DailyDashboardPage } from '../DailyDashboardPage'
 import { renderWithProviders } from '@/test/renderPage'
 import { server } from '@/test/msw/server'
@@ -11,6 +14,7 @@ import {
   successHandlers,
 } from '@/test/msw/handlers'
 import { ENV } from '@/lib/api/env'
+import { ROUTES } from '@/lib/constants/routes'
 import { demoMetrics } from '@/features/forecast/demo/demoResponses'
 
 const ANALOGUES_URL = `${ENV.API_BASE_URL}${ENV.API_PREFIX}/market/spy/analogues`
@@ -408,6 +412,38 @@ describe('DailyDashboardPage', () => {
       expect(
         screen.getByRole('button', { name: /Show sample data/i }),
       ).toBeInTheDocument()
+    })
+  })
+
+  describe('section hash deep links', () => {
+    const scrollIntoView = vi.fn()
+
+    beforeEach(() => {
+      scrollIntoView.mockReset()
+      Element.prototype.scrollIntoView = scrollIntoView
+    })
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('scrolls to the matching Market Outlook section on load', async () => {
+      renderWithProviders(
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path={ROUTES.DAILY} element={<DailyDashboardPage />} />
+          </Route>
+        </Routes>,
+        [`${ROUTES.DAILY}#explanation`],
+      )
+
+      expect(
+        await screen.findByRole('heading', { name: /why the model leans this way/i }),
+      ).toBeInTheDocument()
+
+      await waitFor(() => {
+        expect(scrollIntoView).toHaveBeenCalled()
+      })
     })
   })
 })
