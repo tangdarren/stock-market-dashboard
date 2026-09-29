@@ -1,20 +1,24 @@
 import type { ComponentProps } from 'react'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { ForecastDecisionHero } from '../ForecastDecisionHero'
 import { demoForecast, demoMarket } from '../../demo/demoResponses'
 import type { ForecastResponse, HorizonForecast } from '../../api/types'
+import { ROUTES } from '@/lib/constants/routes'
 
 function renderHero(
   overrides: Partial<ComponentProps<typeof ForecastDecisionHero>> = {},
 ) {
   return render(
-    <ForecastDecisionHero
-      forecast={demoForecast}
-      market={demoMarket}
-      effectiveMode="live"
-      {...overrides}
-    />,
+    <MemoryRouter>
+      <ForecastDecisionHero
+        forecast={demoForecast}
+        market={demoMarket}
+        effectiveMode="live"
+        {...overrides}
+      />
+    </MemoryRouter>,
   )
 }
 
@@ -49,6 +53,17 @@ describe('ForecastDecisionHero', () => {
     expect(interpretation).toHaveTextContent(/upward/i)
     expect(interpretation).toHaveTextContent(/no strong five-session/i)
     expect(interpretation.className).toMatch(/text-2xl|text-3xl/)
+  })
+
+  it('links newcomers to Learn lesson 01 from the study-path strip', () => {
+    renderHero()
+
+    const studyPath = screen.getByTestId('forecast-study-path')
+    expect(studyPath).toHaveTextContent(/new here/i)
+    const link = within(studyPath).getByRole('link', {
+      name: /start with lesson 01 — 1d & 5d outlooks/i,
+    })
+    expect(link).toHaveAttribute('href', `${ROUTES.LEARN}#lesson-01`)
   })
 
   it('presents 1-day and 5-day forecasts as distinct cards with direction, probability, confidence, and bars', () => {
@@ -109,13 +124,15 @@ describe('ForecastDecisionHero', () => {
     expect(onRefresh).toHaveBeenCalledTimes(1)
 
     rerender(
-      <ForecastDecisionHero
-        forecast={demoForecast}
-        market={demoMarket}
-        effectiveMode="live"
-        onRefresh={onRefresh}
-        isRefreshing
-      />,
+      <MemoryRouter>
+        <ForecastDecisionHero
+          forecast={demoForecast}
+          market={demoMarket}
+          effectiveMode="live"
+          onRefresh={onRefresh}
+          isRefreshing
+        />
+      </MemoryRouter>,
     )
     const refreshing = screen.getByRole('button', { name: /refresh forecast data/i })
     expect(refreshing).toBeDisabled()
@@ -169,11 +186,13 @@ describe('ForecastDecisionHero', () => {
     ).toBeInTheDocument()
 
     rerender(
-      <ForecastDecisionHero
-        forecast={demoForecast}
-        market={demoMarket}
-        effectiveMode="simulated"
-      />,
+      <MemoryRouter>
+        <ForecastDecisionHero
+          forecast={demoForecast}
+          market={demoMarket}
+          effectiveMode="simulated"
+        />
+      </MemoryRouter>,
     )
     expect(screen.getByText('Simulated data')).toBeInTheDocument()
     expect(screen.getByText(/Synthetic workbook session/i)).toBeInTheDocument()

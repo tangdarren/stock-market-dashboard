@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Badge } from '@/components/common/Badge'
 import { GlassCard } from '@/features/ui/components/GlassCard'
+import { ROUTES } from '@/lib/constants/routes'
 import { cn } from '@/lib/utils/cn'
 import type {
   ForecastResponse,
@@ -85,6 +87,18 @@ export function ForecastDecisionHero({
           <h1 className="text-sm font-medium tracking-wide text-slate-400">
             What the model currently predicts
           </h1>
+          <p
+            className="max-w-xl text-xs leading-relaxed text-slate-500"
+            data-testid="forecast-study-path"
+          >
+            New here?{' '}
+            <Link
+              to={`${ROUTES.LEARN}#lesson-01`}
+              className="font-medium text-[#00FFB2]/90 transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+            >
+              Start with lesson 01 — 1D &amp; 5D outlooks
+            </Link>
+          </p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2 self-start">
