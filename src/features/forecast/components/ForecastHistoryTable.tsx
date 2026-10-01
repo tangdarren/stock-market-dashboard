@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
-import type { WalkForwardRecord } from '../api/types'
+import { Link } from 'react-router-dom'
+import { ROUTES } from '@/lib/constants/routes'
 import { cn } from '@/lib/utils/cn'
+import type { WalkForwardRecord } from '../api/types'
 import { formatPercent } from '../utils/format'
 
 interface ForecastHistoryTableProps {
@@ -33,10 +35,43 @@ export function ForecastHistoryTable({ records }: ForecastHistoryTableProps) {
 
   if (records.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-6">
-        <p className="text-sm text-slate-400">
-          No walk-forward predictions yet. Train the models to populate this table.
+      <div
+        className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-6"
+        data-testid="forecast-history-empty-state"
+      >
+        <h3 className="text-base font-semibold text-white">
+          No historical forecasts to review yet
+        </h3>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+          Walk-forward history lists past out-of-sample calls — date, horizon,
+          probability, predicted vs actual direction — so you can see how the
+          model behaved session by session, not just on today&apos;s outlook.
         </p>
+        <ul className="mt-4 space-y-2 text-sm text-slate-400">
+          <li>
+            Use{' '}
+            <span className="font-medium text-slate-300">sample</span> or{' '}
+            <span className="font-medium text-slate-300">simulated</span> data
+            on this page to preview how the table reads with example rows.
+          </li>
+          <li>
+            Practice reading a finished setup in{' '}
+            <Link
+              to={ROUTES.REPLAY}
+              className="font-medium text-[#00FFB2]/90 transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+            >
+              Replay Lab
+            </Link>
+            , or skim{' '}
+            <Link
+              to={`${ROUTES.LEARN}#lesson-01`}
+              className="font-medium text-[#00FFB2]/90 transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+            >
+              Learn lesson 01
+            </Link>{' '}
+            for how outlooks are framed.
+          </li>
+        </ul>
       </div>
     )
   }

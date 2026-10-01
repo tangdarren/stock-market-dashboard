@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Badge } from '@/components/common/Badge'
 import { GlassCard } from '@/features/ui/components/GlassCard'
-import type { HorizonMetrics, MetricsResponse } from '../api/types'
+import { ROUTES } from '@/lib/constants/routes'
 import { cn } from '@/lib/utils/cn'
+import type { HorizonMetrics, MetricsResponse } from '../api/types'
 import { buildPerformanceSummary } from '../utils/performanceSummary'
 import { CalibrationPanel } from './CalibrationPanel'
 import { ConfusionMatrix } from './ConfusionMatrix'
@@ -55,16 +57,45 @@ export function ModelPerformancePanel({ metrics }: ModelPerformancePanelProps) {
   if (!metrics || horizons.length === 0) {
     return (
       <GlassCard className="p-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
-          Model performance
-        </p>
-        <p className="mt-6 text-sm text-slate-400">
-          No metrics artifact yet. Train the models via{' '}
-          <code className="rounded bg-white/[0.04] px-1.5 py-0.5 text-[11px] text-slate-300">
-            python server/scripts/train_models.py
-          </code>
-          .
-        </p>
+        <div data-testid="performance-empty-state">
+          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+            Model performance
+          </p>
+          <h3 className="mt-4 text-base font-semibold text-white">
+            Reliability metrics are not loaded yet
+          </h3>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+            This section compares the selected model with simple baselines —
+            accuracy, calibration, and where it tends to be right or wrong —
+            so you can judge how trustworthy today&apos;s probability looks over
+            time.
+          </p>
+          <ul className="mt-4 space-y-2 text-sm text-slate-400">
+            <li>
+              Turn on{' '}
+              <span className="font-medium text-slate-300">sample</span> or{' '}
+              <span className="font-medium text-slate-300">simulated</span> data
+              from the page controls to explore the layout with example metrics.
+            </li>
+            <li>
+              When live metrics return, open{' '}
+              <Link
+                to={ROUTES.MONITOR}
+                className="font-medium text-[#00FFB2]/90 transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+              >
+                Model Monitor
+              </Link>{' '}
+              for rolling windows, or{' '}
+              <Link
+                to={`${ROUTES.LEARN}#lesson-05`}
+                className="font-medium text-[#00FFB2]/90 transition-colors hover:text-[#5dffd0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+              >
+                Learn lesson 05
+              </Link>{' '}
+              for how to read them.
+            </li>
+          </ul>
+        </div>
       </GlassCard>
     )
   }
