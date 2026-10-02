@@ -52,6 +52,34 @@ describe('DailyDashboardPage', () => {
     expect(screen.getByText(/No strong directional edge/i)).toBeInTheDocument()
   })
 
+  it('offers practice next-step links from analogues and performance', async () => {
+    renderWithProviders(<DailyDashboardPage />)
+
+    const analoguesNext = await screen.findByTestId('analogues-practice-next')
+    expect(
+      within(analoguesNext).getByRole('link', {
+        name: /practice a finished setup in replay lab/i,
+      }),
+    ).toHaveAttribute('href', ROUTES.REPLAY)
+    expect(
+      within(analoguesNext).getByRole('link', {
+        name: /read lesson 03 on analogues/i,
+      }),
+    ).toHaveAttribute('href', `${ROUTES.LEARN}#lesson-03`)
+
+    const performanceNext = screen.getByTestId('performance-practice-next')
+    expect(
+      within(performanceNext).getByRole('link', {
+        name: /check rolling reliability in model monitor/i,
+      }),
+    ).toHaveAttribute('href', ROUTES.MONITOR)
+    expect(
+      within(performanceNext).getByRole('link', {
+        name: /read lesson 05 on the monitor/i,
+      }),
+    ).toHaveAttribute('href', `${ROUTES.LEARN}#lesson-05`)
+  })
+
   it('renders every major section heading in the correct order', async () => {
     renderWithProviders(<DailyDashboardPage />)
 

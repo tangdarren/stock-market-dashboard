@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 
 import { FadeContent } from '@/features/ui/components/FadeContent'
 import { usePageTitle } from '@/hooks/usePageTitle'
+import { ROUTES } from '@/lib/constants/routes'
 
 import { BacktestSummary } from '@/features/forecast/components/BacktestSummary'
 import { ForecastChangePanel } from '@/features/forecast/components/ForecastChangePanel'
@@ -17,6 +18,7 @@ import { MethodologyPanel } from '@/features/forecast/components/MethodologyPane
 import { ModelPerformancePanel } from '@/features/forecast/components/ModelPerformancePanel'
 import { NewsContextPanel } from '@/features/forecast/components/NewsContextPanel'
 import { PageSectionNav } from '@/features/forecast/components/PageSectionNav'
+import { PracticeNextSteps } from '@/features/forecast/components/PracticeNextSteps'
 import { PredictionExplanation } from '@/features/forecast/components/PredictionExplanation'
 
 import type { Mode } from '@/features/forecast/api/types'
@@ -302,6 +304,17 @@ export function DailyDashboardPage() {
                     showSimulatedNotice || analoguesData?.mode === 'simulated'
                   }
                 />
+                <PracticeNextSteps
+                  data-testid="analogues-practice-next"
+                  prompt="Next:"
+                  links={[
+                    { to: ROUTES.REPLAY, label: 'Practice a finished setup in Replay Lab' },
+                    {
+                      to: `${ROUTES.LEARN}#lesson-03`,
+                      label: 'Read lesson 03 on analogues',
+                    },
+                  ]}
+                />
               </ForecastSection>
             </FadeContent>
 
@@ -318,6 +331,20 @@ export function DailyDashboardPage() {
                 }
               >
                 <ModelPerformancePanel metrics={metricsData} />
+                <PracticeNextSteps
+                  data-testid="performance-practice-next"
+                  prompt="Next:"
+                  links={[
+                    {
+                      to: ROUTES.MONITOR,
+                      label: 'Check rolling reliability in Model Monitor',
+                    },
+                    {
+                      to: `${ROUTES.LEARN}#lesson-05`,
+                      label: 'Read lesson 05 on the monitor',
+                    },
+                  ]}
+                />
               </ForecastSection>
             </FadeContent>
 
