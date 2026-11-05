@@ -48,6 +48,12 @@ const benefits = [
   },
 ]
 
+const heroPositions = [
+  { ticker: 'NQ', name: 'E-mini Nasdaq', price: '$18,945.25', change: '+2.67%' },
+  { ticker: 'ES', name: 'E-mini S&P 500', price: '$5,428.50', change: '+1.82%' },
+  { ticker: 'GC', name: 'Gold Futures', price: '$2,341.80', change: '+0.93%' },
+]
+
 const showcaseCards = [
   { ticker: '1D', name: 'Next-day SPY outlook', detail: 'Directional', note: 'Educational' },
   { ticker: '5D', name: 'Five-session outlook', detail: 'Directional', note: 'Educational' },
@@ -107,7 +113,7 @@ export function LandingPage() {
   return (
     <div>
       {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pb-48 pt-48 sm:pt-56 lg:pb-[400px] lg:pt-64">
+      <section className="relative flex min-h-svh items-center overflow-hidden pb-16 pt-28 lg:pb-8 lg:pt-24">
         <div className="pointer-events-none absolute inset-0">
           <Grainient
             color1="#00FFB2"
@@ -136,9 +142,9 @@ export function LandingPage() {
           />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-16 lg:flex-row lg:items-center lg:gap-20">
-            <div className="flex-1 text-center lg:-translate-x-8 lg:translate-y-[50px] lg:text-left">
+        <div className="relative mx-auto w-full max-w-6xl px-6 lg:px-8">
+          <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+            <div className="flex-1 text-center lg:text-left">
               <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#202026]/20 bg-[#00FFB2]/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#00FFB2]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00FFB2]" />
@@ -147,23 +153,23 @@ export function LandingPage() {
               </motion.div>
 
               <motion.h1
-                className="mt-8 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl"
+                className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white lg:text-5xl"
                 variants={fadeUp} initial="hidden" animate="visible" custom={1}
               >
-                Understand the Outlook.
+                Trade Smarter.
                 <br />
                 <span className="bg-gradient-to-r from-[#00FFB2] to-[#00e6a0] bg-clip-text text-transparent">
-                  Study the Why.
+                  Move Faster.
                 </span>
               </motion.h1>
 
               <motion.p
-                className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-slate-400 lg:mx-0"
+                className="mx-auto mt-5 max-w-md text-base leading-relaxed text-slate-400 lg:mx-0"
                 variants={fadeUp} initial="hidden" animate="visible" custom={2}
               >
-                Educational SPY next-day and five-session forecasts with explainable
-                factors, historical analogues, model monitoring, and a Market Replay Lab —
-                plus an optional simulated-data mode for practice.
+                Live market data, overnight context, and clear analytics
+                so you can walk into every trading session with confidence
+                and make better decisions faster.
               </motion.p>
 
               <motion.div
@@ -172,10 +178,10 @@ export function LandingPage() {
               >
                 <Link
                   to={ROUTES.DAILY}
-                  className="group inline-flex items-center gap-4 rounded-full border border-white/10 bg-white/[0.05] py-3 pl-9 pr-3 text-lg font-semibold text-white transition-all duration-300 hover:border-[#00FFB2]/30 hover:bg-white/[0.08] hover:shadow-[0_0_30px_rgba(0,255,178,0.15)]"
+                  className="group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] py-2 pl-7 pr-2 text-base font-semibold text-white transition-all duration-300 hover:border-[#00FFB2]/30 hover:bg-white/[0.08] hover:shadow-[0_0_30px_rgba(0,255,178,0.15)]"
                 >
                   Start now
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#00FFB2] transition-transform duration-300 group-hover:scale-105">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00FFB2] transition-transform duration-300 group-hover:scale-105">
                     <svg className="h-5 w-5 -rotate-45 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
                     </svg>
@@ -184,12 +190,45 @@ export function LandingPage() {
               </motion.div>
             </div>
 
-            {/* Hero product preview */}
+            {/* Hero product mockup */}
             <motion.div
-              className="w-full max-w-xl flex-shrink-0 lg:max-w-none lg:w-[56%] lg:translate-x-4 lg:translate-y-[50px]"
+              className="w-full max-w-md flex-shrink-0"
               variants={fadeUp} initial="hidden" animate="visible" custom={2}
             >
-              <HeroProductPreview />
+              <div className="relative rounded-2xl border border-[#00FFB2]/12 bg-white/[0.03] p-6 shadow-[0_0_30px_rgba(0,255,178,0.08),0_0_60px_rgba(0,255,178,0.04)] backdrop-blur-sm">
+                <div className="flex items-center justify-between pb-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#00FFB2]/70">Portfolio</p>
+                    <p className="mt-1 text-2xl font-bold text-white">$58,417.32</p>
+                  </div>
+                  <span className="rounded-lg bg-[#00FFB2]/10 px-3 py-1.5 text-sm font-semibold text-[#00FFB2]">+16.8%</span>
+                </div>
+
+                <div className="h-px bg-white/[0.06]" />
+
+                <div className="mt-4 space-y-3">
+                  {heroPositions.map((s) => (
+                    <div key={s.ticker} className="flex items-center justify-between rounded-xl border border-[#202026] bg-white/[0.02] px-4 py-3 transition-colors hover:bg-white/[0.04]">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.06] text-xs font-bold text-white">
+                          {s.ticker}
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-white">{s.ticker}</p>
+                          <p className="text-xs text-slate-500">{s.name}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm font-semibold text-white">{s.price}</p>
+                        <p className="text-xs font-medium text-[#00FFB2]">{s.change}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="absolute -right-3 -top-3 h-20 w-20 rounded-full bg-[#00FFB2]/10 blur-2xl" />
+                <div className="absolute -bottom-2 -left-2 h-16 w-16 rounded-full bg-purple-500/[0.06] blur-2xl" />
+              </div>
             </motion.div>
           </div>
         </div>
@@ -403,34 +442,5 @@ export function LandingPage() {
         </div>
       </section>
     </div>
-  )
-}
-
-function HeroProductPreview() {
-  return (
-    <figure className="mx-auto w-full">
-      <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0c14] shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
-        <div className="flex items-center gap-3 border-b border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-          </div>
-          <p className="min-w-0 flex-1 truncate rounded-md bg-black/35 px-3 py-1 text-center text-[11px] text-slate-500">
-            /market
-          </p>
-        </div>
-        <img
-          src="/previews/tempest-market-outlook.jpg"
-          alt="Tempest Market Outlook dashboard with 1-day and 5-day SPY forecasts"
-          width={1024}
-          height={580}
-          className="h-auto w-full"
-        />
-      </div>
-      <figcaption className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">
-        Market Outlook dashboard
-      </figcaption>
-    </figure>
   )
 }
