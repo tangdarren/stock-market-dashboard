@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { FadeContent } from '@/features/ui/components/FadeContent'
@@ -7,7 +7,7 @@ import { ROUTES } from '@/lib/constants/routes'
 import { cn } from '@/lib/utils/cn'
 import '@/styles/card-swap.css'
 
-const LEARN_PROGRESS_STORAGE_KEY = 'spy-forecast-lab:learn-progress'
+export const LEARN_PROGRESS_STORAGE_KEY = 'spy-forecast-lab:learn-progress'
 
 const lessons = [
   {
@@ -112,10 +112,30 @@ function writeCompletedLessons(completed: Set<string>) {
 export function LearnPage() {
   usePageTitle('Learn')
   const [completed, setCompleted] = useState<Set<string>>(() => new Set())
+  const [confirmingClear, setConfirmingClear] = useState(false)
+  const confirmButtonRef = useRef<HTMLButtonElement>(null)
+  const clearStatusId = useId()
 
   useEffect(() => {
     setCompleted(readCompletedLessons())
   }, [])
+
+  useEffect(() => {
+    if (confirmingClear) {
+      confirmButtonRef.current?.focus()
+    }
+  }, [confirmingClear])
+
+  useEffect(() => {
+    if (!confirmingClear) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setConfirmingClear(false)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [confirmingClear])
 
   const completedCount = useMemo(
     () => lessons.filter((lesson) => completed.has(lesson.number)).length,
@@ -133,11 +153,16 @@ export function LearnPage() {
     })
   }, [])
 
-  const clearProgress = useCallback(() => {
+  const handleClearClick = useCallback(() => {
+    if (!confirmingClear) {
+      setConfirmingClear(true)
+      return
+    }
     const empty = new Set<string>()
     writeCompletedLessons(empty)
     setCompleted(empty)
-  }, [])
+    setConfirmingClear(false)
+  }, [confirmingClear])
 
   return (
     <div className="min-h-screen pt-28 pb-24">
@@ -170,13 +195,43 @@ export function LearnPage() {
                 </p>
               </div>
               {completedCount > 0 ? (
-                <button
-                  type="button"
-                  onClick={clearProgress}
-                  className="text-xs font-medium text-slate-500 transition-colors hover:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
-                >
-                  Clear progress
-                </button>
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  {confirmingClear ? (
+                    <>
+                      <p
+                        id={clearStatusId}
+                        className="text-xs text-amber-200/90"
+                        role="status"
+                      >
+                        Clear all lesson progress? This cannot be undone.
+                      </p>
+                      <button
+                        ref={confirmButtonRef}
+                        type="button"
+                        onClick={handleClearClick}
+                        aria-describedby={clearStatusId}
+                        className="rounded-lg border border-red-400/40 bg-red-400/10 px-2.5 py-1.5 text-xs font-medium text-red-200 transition-colors hover:bg-red-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                      >
+                        Confirm clear progress
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmingClear(false)}
+                        className="rounded-lg border border-white/[0.12] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-white/[0.2] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleClearClick}
+                      className="text-xs font-medium text-slate-500 transition-colors hover:text-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60"
+                    >
+                      Clear progress
+                    </button>
+                  )}
+                </div>
               ) : null}
             </div>
             <div
