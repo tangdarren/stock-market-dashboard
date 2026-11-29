@@ -163,11 +163,21 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
     reset()
   }
 
+  const scrollToElement = (el: HTMLElement) => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    el.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
+
   const continueToPrediction = () => {
     beginConfiguring()
     const form = document.getElementById('replay-prediction-form')
     if (form && typeof form.scrollIntoView === 'function') {
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      scrollToElement(form)
     }
     // Defer focus until after scroll/layout so the form receives keyboard focus.
     requestAnimationFrame(() => {
@@ -196,6 +206,14 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
     resetPredictionWorkflow()
     writeDateQuery(null)
     setRequest((prev) => ({ kind: 'random', nonce: prev.nonce + 1 }))
+  }
+
+  const startPracticeFromEmptyHistory = () => {
+    loadRandom()
+    const controls = document.getElementById('replay-session-controls')
+    if (controls && typeof controls.scrollIntoView === 'function') {
+      scrollToElement(controls)
+    }
   }
 
   const retry = () => {
@@ -252,21 +270,23 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
         ) : null}
 
         <FadeContent className="mt-10">
-          <GlassCard className="p-6 sm:p-8">
-            <ReplaySessionControls
-              dateInput={dateInput}
-              onDateChange={(value) => {
-                setEditingDate(true)
-                setDraftDate(value)
-                if (clientError) setClientError(null)
-              }}
-              onLoadSession={() => loadByDate(dateInput)}
-              onRandomSession={loadRandom}
-              isLoading={isBusy}
-              minEligibleDate={eligibleMin}
-              maxEligibleDate={eligibleMax}
-            />
-          </GlassCard>
+          <div id="replay-session-controls" className="scroll-mt-28">
+            <GlassCard className="p-6 sm:p-8">
+              <ReplaySessionControls
+                dateInput={dateInput}
+                onDateChange={(value) => {
+                  setEditingDate(true)
+                  setDraftDate(value)
+                  if (clientError) setClientError(null)
+                }}
+                onLoadSession={() => loadByDate(dateInput)}
+                onRandomSession={loadRandom}
+                isLoading={isBusy}
+                minEligibleDate={eligibleMin}
+                maxEligibleDate={eligibleMax}
+              />
+            </GlassCard>
+          </div>
         </FadeContent>
 
         {showStatusPanel ? (
@@ -414,6 +434,7 @@ function ReplayLabPageContent({ simulated }: { simulated: boolean }) {
               summary={summary}
               recent={recent}
               onClear={clear}
+              onStartPractice={startPracticeFromEmptyHistory}
             />
           </GlassCard>
         </FadeContent>

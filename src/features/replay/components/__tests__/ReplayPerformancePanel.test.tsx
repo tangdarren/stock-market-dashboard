@@ -86,3 +86,31 @@ describe('ReplayPerformancePanel history filter', () => {
     expect(screen.queryByText('2024-09-16')).not.toBeInTheDocument()
   })
 })
+
+describe('ReplayPerformancePanel empty state', () => {
+  it('offers a CTA to load a random session when history is empty', async () => {
+    const user = userEvent.setup()
+    const onStartPractice = vi.fn()
+    const emptySummary: ReplayPerformanceSummary = {
+      totalAttempts: 0,
+      userAccuracy: null,
+      modelAccuracy: null,
+      averageBrierScore: null,
+      currentStreak: 0,
+      bestStreak: 0,
+    }
+
+    render(
+      <ReplayPerformancePanel
+        summary={emptySummary}
+        recent={[]}
+        onClear={vi.fn()}
+        onStartPractice={onStartPractice}
+      />,
+    )
+
+    expect(screen.getByText(/no completed forecasts yet/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /start a practice session/i }))
+    expect(onStartPractice).toHaveBeenCalledTimes(1)
+  })
+})
