@@ -72,7 +72,8 @@ export function PageSectionNav({ items, className }: PageSectionNavProps) {
     <nav
       aria-label="Forecast page sections"
       className={cn(
-        'relative -mx-6 overflow-x-auto px-6 pb-1 lg:mx-0 lg:px-0',
+        // Sit just under the fixed scrolled navbar (h-16) while the page scrolls.
+        'sticky top-16 z-40 -mx-6 overflow-x-auto border-b border-white/[0.06] bg-[#0d0c14]/90 px-6 py-3 backdrop-blur-md lg:mx-0 lg:px-0',
         '[-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className,
       )}

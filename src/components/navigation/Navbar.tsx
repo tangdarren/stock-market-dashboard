@@ -20,12 +20,17 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -37,8 +42,22 @@ export function Navbar() {
       }
     }
 
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null
+      if (target && mobileMenuRef.current?.contains(target)) return
+      setMenuOpen(false)
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
   }, [menuOpen])
 
   const isActive = (href: string) =>
@@ -99,7 +118,7 @@ export function Navbar() {
         </nav>
 
         {/* Mobile: compact menu button + panel */}
-        <div className="relative md:hidden">
+        <div ref={mobileMenuRef} className="relative md:hidden">
           <button
             ref={menuButtonRef}
             type="button"
