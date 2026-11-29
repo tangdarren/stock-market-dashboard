@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'Tempest',
-  tagline: 'Trade Smarter. Move Faster.',
+  tagline: 'Study SPY. See the why.',
   description:
-    'Real-time market data, powerful analytics, and lightning-fast execution — all in one place.',
+    'Educational SPY forecasts with explainable factors, historical analogues, and model monitoring.',
   author: 'Darren Tang',
   url: 'https://tempestplatform.com',
 } as const

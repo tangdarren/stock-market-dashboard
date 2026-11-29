@@ -48,10 +48,10 @@ const benefits = [
   },
 ]
 
-const heroPositions = [
-  { ticker: 'NQ', name: 'E-mini Nasdaq', price: '$18,945.25', change: '+2.67%' },
-  { ticker: 'ES', name: 'E-mini S&P 500', price: '$5,428.50', change: '+1.82%' },
-  { ticker: 'GC', name: 'Gold Futures', price: '$2,341.80', change: '+0.93%' },
+const heroOutlookRows = [
+  { label: '1D', name: 'Next-day SPY', detail: 'Up lean', note: '62%' },
+  { label: '5D', name: 'Five-session', detail: 'Up lean', note: '58%' },
+  { label: 'FX', name: 'Top drivers', detail: 'Momentum', note: '3 factors' },
 ]
 
 const showcaseCards = [
@@ -148,7 +148,7 @@ export function LandingPage() {
               <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#202026]/20 bg-[#00FFB2]/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#00FFB2]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00FFB2]" />
-                  Market Intelligence Platform
+                  Educational Market Intelligence
                 </span>
               </motion.div>
 
@@ -156,10 +156,10 @@ export function LandingPage() {
                 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white lg:text-5xl"
                 variants={fadeUp} initial="hidden" animate="visible" custom={1}
               >
-                Trade Smarter.
+                Study SPY.
                 <br />
                 <span className="bg-gradient-to-r from-[#00FFB2] to-[#00e6a0] bg-clip-text text-transparent">
-                  Move Faster.
+                  See the why.
                 </span>
               </motion.h1>
 
@@ -167,9 +167,9 @@ export function LandingPage() {
                 className="mx-auto mt-5 max-w-md text-base leading-relaxed text-slate-400 lg:mx-0"
                 variants={fadeUp} initial="hidden" animate="visible" custom={2}
               >
-                Live market data, overnight context, and clear analytics
-                so you can walk into every trading session with confidence
-                and make better decisions faster.
+                Educational next-day and five-session outlooks with explainable
+                factors, historical analogues, and model monitoring — built for
+                studying markets, not placing trades.
               </motion.p>
 
               <motion.div
@@ -198,36 +198,35 @@ export function LandingPage() {
               <div className="relative rounded-2xl border border-[#00FFB2]/12 bg-white/[0.03] p-6 shadow-[0_0_30px_rgba(0,255,178,0.08),0_0_60px_rgba(0,255,178,0.04)] backdrop-blur-sm">
                 <div className="flex items-center justify-between pb-4">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#00FFB2]/70">Portfolio</p>
-                    <p className="mt-1 text-2xl font-bold text-white">$58,417.32</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#00FFB2]/70">SPY Outlook</p>
+                    <p className="mt-1 text-2xl font-bold text-white">Directional lean</p>
                   </div>
-                  <span className="rounded-lg bg-[#00FFB2]/10 px-3 py-1.5 text-sm font-semibold text-[#00FFB2]">+16.8%</span>
+                  <span className="rounded-lg bg-[#00FFB2]/10 px-3 py-1.5 text-sm font-semibold text-[#00FFB2]">Educational</span>
                 </div>
 
                 <div className="h-px bg-white/[0.06]" />
 
                 <div className="mt-4 space-y-3">
-                  {heroPositions.map((s) => (
-                    <div key={s.ticker} className="flex items-center justify-between rounded-xl border border-[#202026] bg-white/[0.02] px-4 py-3 transition-colors hover:bg-white/[0.04]">
+                  {heroOutlookRows.map((row) => (
+                    <div key={row.label} className="flex items-center justify-between rounded-xl border border-[#202026] bg-white/[0.02] px-4 py-3 transition-colors hover:bg-white/[0.04]">
                       <div className="flex items-center gap-3">
                         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.06] text-xs font-bold text-white">
-                          {s.ticker}
+                          {row.label}
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-white">{s.ticker}</p>
-                          <p className="text-xs text-slate-500">{s.name}</p>
+                          <p className="text-sm font-semibold text-white">{row.name}</p>
+                          <p className="text-xs text-slate-500">{row.detail}</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-semibold text-white">{s.price}</p>
-                        <p className="text-xs font-medium text-[#00FFB2]">{s.change}</p>
+                        <p className="text-sm font-semibold text-[#00FFB2]">{row.note}</p>
                       </div>
                     </div>
                   ))}
                 </div>
 
                 <div className="absolute -right-3 -top-3 h-20 w-20 rounded-full bg-[#00FFB2]/10 blur-2xl" />
-                <div className="absolute -bottom-2 -left-2 h-16 w-16 rounded-full bg-purple-500/[0.06] blur-2xl" />
+                <div className="absolute -bottom-2 -left-2 h-16 w-16 rounded-full bg-[#00FFB2]/[0.06] blur-2xl" />
               </div>
             </motion.div>
           </div>
