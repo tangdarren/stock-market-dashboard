@@ -164,6 +164,23 @@ describe('Navbar', () => {
     expect(menuButton).toHaveFocus()
   })
 
+  it('closes the mobile menu on outside pointerdown and locks body scroll while open', async () => {
+    const user = userEvent.setup()
+    renderNavbar()
+
+    const menuButton = screen.getByRole('button', { name: /open menu/i })
+    await user.click(menuButton)
+    expect(menuButton).toHaveAttribute('aria-expanded', 'true')
+    expect(document.body.style.overflow).toBe('hidden')
+
+    await act(async () => {
+      document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+    })
+
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+    expect(document.body.style.overflow).toBe('')
+  })
+
   it('applies visible keyboard focus styles on the menu button and mobile links', async () => {
     const user = userEvent.setup()
     renderNavbar()

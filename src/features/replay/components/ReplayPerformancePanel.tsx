@@ -29,12 +29,15 @@ interface ReplayPerformancePanelProps {
   summary: ReplayPerformanceSummary
   recent: ReplayAttempt[]
   onClear: () => void
+  /** Shown in the empty state to nudge first-time learners into a session. */
+  onStartPractice?: () => void
 }
 
 export function ReplayPerformancePanel({
   summary,
   recent,
   onClear,
+  onStartPractice,
 }: ReplayPerformancePanelProps) {
   const [confirmingClear, setConfirmingClear] = useState(false)
   const [resultFilter, setResultFilter] = useState<AttemptResultFilter>('all')
@@ -192,10 +195,25 @@ export function ReplayPerformancePanel({
         </div>
 
         {recent.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">
-            No completed forecasts yet. Lock a prediction and reveal an outcome to
-            start tracking.
-          </p>
+          <div className="mt-2 space-y-3" role="status">
+            <p className="text-sm text-slate-500">
+              No completed forecasts yet. Lock a prediction and reveal an outcome to
+              start tracking.
+            </p>
+            {onStartPractice ? (
+              <button
+                type="button"
+                onClick={onStartPractice}
+                className={cn(
+                  'rounded-xl border border-[#00FFB2]/35 bg-[#00FFB2]/10 px-3 py-2 text-sm font-medium text-[#00FFB2]',
+                  'transition-colors hover:bg-[#00FFB2]/15',
+                  focusRing,
+                )}
+              >
+                Start a practice session
+              </button>
+            ) : null}
+          </div>
         ) : filteredRecent.length === 0 ? (
           <p className="mt-2 text-sm text-slate-500" role="status">
             No {resultFilter} attempts in recent history.

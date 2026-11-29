@@ -10,11 +10,24 @@ const footerLinkClass = cn(
   'focus-visible:ring-2 focus-visible:ring-[#00FFB2]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0c14]',
 )
 
+const quickLinks = [
+  { to: ROUTES.DAILY, label: 'Market' },
+  { to: ROUTES.REPLAY, label: 'Replay Lab' },
+  { to: ROUTES.LEARN, label: 'Learn' },
+] as const
+
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.05] bg-[#0d0c14] py-12">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="text-center">
+        <div className="flex flex-col items-center gap-6 text-center">
+          <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {quickLinks.map((link) => (
+              <Link key={link.to} to={link.to} className={cn(footerLinkClass, 'text-sm')}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
           <p className="text-xs text-slate-400">
             © {new Date().getFullYear()}{' '}
             <Link to={ROUTES.HOME} className={footerLinkClass}>

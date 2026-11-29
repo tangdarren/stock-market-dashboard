@@ -36,4 +36,12 @@ describe('Footer', () => {
     renderFooter()
     expect(screen.getByRole('contentinfo')).toHaveTextContent(/not financial advice/i)
   })
+
+  it('exposes Market, Replay Lab, and Learn quick links', () => {
+    renderFooter()
+    const footerNav = screen.getByRole('navigation', { name: /footer/i })
+    expect(footerNav.querySelector(`a[href="${ROUTES.DAILY}"]`)).toHaveTextContent(/^market$/i)
+    expect(footerNav.querySelector(`a[href="${ROUTES.REPLAY}"]`)).toHaveTextContent(/replay lab/i)
+    expect(footerNav.querySelector(`a[href="${ROUTES.LEARN}"]`)).toHaveTextContent(/^learn$/i)
+  })
 })

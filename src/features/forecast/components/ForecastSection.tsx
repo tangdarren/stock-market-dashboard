@@ -39,7 +39,7 @@ export function ForecastSection({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn('scroll-mt-24', className)}
+      className={cn('scroll-mt-36', className)}
     >
       <div
         className={cn(

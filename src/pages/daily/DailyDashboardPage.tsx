@@ -145,7 +145,7 @@ export function DailyDashboardPage() {
           <section
             id={SECTION_IDS.outlook}
             aria-label="Current forecast"
-            className="scroll-mt-24"
+            className="scroll-mt-36"
           >
             <ForecastDecisionHero
               forecast={forecastData}
@@ -197,11 +197,13 @@ export function DailyDashboardPage() {
           </FadeContent>
         ) : null}
 
-        {/* Section navigation — appears only once real content is available. */}
+        {/* Section navigation — sticky under the navbar once content is available.
+            Avoid FadeContent here: its transform creates a containing block that
+            would break position:sticky. */}
         {!showBackendUnavailableCard && !anyLoading ? (
-          <FadeContent delay={120} className="mt-6">
+          <div className="mt-6">
             <PageSectionNav items={NAV_ITEMS} />
-          </FadeContent>
+          </div>
         ) : null}
 
         {anyLoading && !forecastData && !backendUnavailable ? (
